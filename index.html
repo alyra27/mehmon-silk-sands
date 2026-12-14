@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19364A">
+  <title>MEHMON — Silk & Sands</title>
+  <meta name="description" content="Premium journeys across the CIS, curated by MEHMON.">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" aria-label="MEHMON home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 54 54" role="img">
+          <path d="M8 43V23.5L27 10l19 13.5V43" fill="none" stroke="#19364A" stroke-width="2.1"/>
+          <path d="M12 35h30M12 39h30M12 43h30" fill="none" stroke="#19364A" stroke-width="1.8"/>
+          <circle cx="27" cy="23" r="4.8" fill="#C96B4B"/>
+          <path d="M12 31.5h30" fill="none" stroke="#C96B4B" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <span class="brand-copy"><strong>MEHMON</strong><small>Silk &amp; Sands</small></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#destinations" data-i18n="nav.destinations">Destinations</a>
+      <a href="#hotels" data-i18n="nav.hotels">Hotels</a>
+      <a href="#restaurants" data-i18n="nav.restaurants">Restaurants</a>
+      <a href="#rentals" data-i18n="nav.rentals">Rentals</a>
+      <a href="#experiences" data-i18n="nav.experiences">Experiences</a>
+      <a href="#ai" data-i18n="nav.ai">AI Planner</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="language-wrap">
+        <button class="language-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="flag">🇬🇧</span><span class="language-name">English</span>
+          <svg viewBox="0 0 20 20"><path d="M5 7l5 5 5-5"/></svg>
+        </button>
+        <div class="language-menu" role="listbox"></div>
+      </div>
+      <button class="sign-in-btn" type="button" data-i18n="nav.signin">Sign in</button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Curated journeys across the CIS</p>
+        <h1 data-i18n="hero.title">Your Journey<br>Begins Here.</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">Discover the beauty, culture, and hidden treasures of the CIS.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#destinations" data-i18n="hero.explore">Explore Destinations</a>
+          <a class="btn btn-ghost" href="#ai" data-i18n="hero.plan">Plan My Trip</a>
+        </div>
+      </div>
+
+      <form class="search-panel" id="main-search">
+        <div class="search-field destination-field">
+          <label data-i18n="search.destination">Destination</label>
+          <div class="input-with-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <input id="destination-search" type="text" placeholder="City or country" data-i18n-placeholder="search.destinationPlaceholder" autocomplete="off">
+          </div>
+        </div>
+        <div class="search-field">
+          <label data-i18n="search.checkin">Check-in</label>
+          <input id="checkin" type="date">
+        </div>
+        <div class="search-field">
+          <label data-i18n="search.checkout">Check-out</label>
+          <input id="checkout" type="date">
+        </div>
+        <div class="search-field">
+          <label data-i18n="search.travelers">Travelers</label>
+          <select id="travelers">
+            <option value="1" data-i18n="travelers.one">1 traveler</option>
+            <option value="2" selected data-i18n="travelers.two">2 travelers</option>
+            <option value="3" data-i18n="travelers.three">3 travelers</option>
+            <option value="4" data-i18n="travelers.four">4 travelers</option>
+            <option value="5" data-i18n="travelers.five">5+ travelers</option>
+          </select>
+        </div>
+        <div class="search-field category-field">
+          <label data-i18n="search.category">Category</label>
+          <select id="category">
+            <option value="all" data-i18n="category.all">All stays</option>
+            <option value="hotel" data-i18n="nav.hotels">Hotels</option>
+            <option value="rental" data-i18n="category.rental">Apartments</option>
+            <option value="experience" data-i18n="nav.experiences">Experiences</option>
+          </select>
+        </div>
+        <button class="search-submit" type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <span data-i18n="search.button">Search</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="section destinations-section" id="destinations">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="destinations.eyebrow">Discover the region</p>
+          <h2 data-i18n="destinations.title">Featured destinations</h2>
+        </div>
+        <a class="text-link" href="#explore" data-i18n="common.viewall">View all <span>→</span></a>
+      </div>
+      <div class="destination-grid" id="destination-grid"></div>
+    </section>
+
+    <section class="section section-muted" id="hotels">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="hotels.eyebrow">Exceptional stays</p>
+          <h2 data-i18n="hotels.title">Popular hotels</h2>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-scroll="left" aria-label="Previous">←</button>
+          <button type="button" class="carousel-btn" data-scroll="right" aria-label="Next">→</button>
+        </div>
+      </div>
+      <div class="card-carousel" id="hotel-grid"></div>
+    </section>
+
+    <section class="section" id="restaurants">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="restaurants.eyebrow">Taste the culture</p>
+          <h2 data-i18n="restaurants.title">Recommended restaurants</h2>
+        </div>
+      </div>
+      <div class="restaurant-grid" id="restaurant-grid"></div>
+    </section>
+
+    <section class="experience-banner" id="experiences">
+      <div class="experience-image"></div>
+      <div class="experience-copy">
+        <p class="eyebrow" data-i18n="experience.eyebrow">Curated experiences</p>
+        <h2 data-i18n="experience.title">Travel deeper.<br>Feel more.</h2>
+        <p data-i18n="experience.copy">Private guides, rare landscapes, family tables, and traditions shared by local hosts.</p>
+        <button class="btn btn-primary" type="button" data-scroll-to="destination-grid" data-i18n="experience.button">Explore experiences</button>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="rentals">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="rentals.eyebrow">Move with freedom</p>
+          <h2 data-i18n="rentals.title">Your way around the CIS</h2>
+        </div>
+      </div>
+      <div class="rental-grid" id="rental-grid"></div>
+    </section>
+
+    <section class="section ai-section" id="ai">
+      <div class="ai-panel">
+        <div class="ai-copy">
+          <p class="eyebrow" data-i18n="ai.eyebrow">MEHMON AI</p>
+          <h2 data-i18n="ai.title">A journey shaped around you.</h2>
+          <p data-i18n="ai.copy">Tell us your pace, passions, and budget. MEHMON AI creates a thoughtful day-by-day journey across the CIS.</p>
+          <button class="btn btn-primary" id="open-ai" type="button" data-i18n="ai.button">Start planning</button>
+        </div>
+        <div class="ai-preview">
+          <div class="chat-bubble user" data-i18n="ai.previewQuestion">A 7-day culinary journey for two in Uzbekistan</div>
+          <div class="chat-bubble ai" data-i18n="ai.previewAnswer">I found a wonderful route through Tashkent, Samarkand, and Bukhara...</div>
+          <div class="itinerary-card">
+            <div>
+              <span data-i18n="ai.previewCountry">UZBEKISTAN</span>
+              <strong data-i18n="ai.previewTrip">7 days · 2 travelers</strong>
+            </div>
+            <div class="route-dots"><i></i><b></b><i></i><b></b><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section inspiration-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="inspiration.eyebrow">Travel inspiration</p>
+          <h2 data-i18n="inspiration.title">Stories for the curious</h2>
+        </div>
+      </div>
+      <div class="story-grid">
+        <article class="story-card story-large">
+          <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=1200&q=85" alt="Historic Silk Road architecture">
+          <div><span data-i18n="stories.guideMeta">GUIDE · 8 MIN</span><h3 data-i18n="stories.guideTitle">Following the Silk Road through Central Asia</h3></div>
+        </article>
+        <article class="story-card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Mountain landscape">
+          <div><span data-i18n="stories.escapeMeta">ESCAPE · 5 MIN</span><h3 data-i18n="stories.escapeTitle">Five quiet mountain stays in the CIS</h3></div>
+        </article>
+        <article class="story-card">
+          <img src="https://images.unsplash.com/photo-1548018560-c7196548e84d?auto=format&fit=crop&w=900&q=85" alt="CIS local market">
+          <div><span data-i18n="stories.cultureMeta">CULTURE · 6 MIN</span><h3 data-i18n="stories.cultureTitle">A table set with centuries of tradition</h3></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow" data-i18n="newsletter.eyebrow">The Silk & Sands letter</p>
+        <h2 data-i18n="newsletter.title">A more beautiful journey awaits.</h2>
+      </div>
+      <form id="newsletter-form">
+        <input type="email" placeholder="Email address" data-i18n-placeholder="newsletter.email" required>
+        <button type="submit" data-i18n="newsletter.button">Subscribe</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 54 54"><path d="M8 43V23.5L27 10l19 13.5V43" fill="none" stroke="#19364A" stroke-width="2.1"/><path d="M12 35h30M12 39h30M12 43h30" fill="none" stroke="#19364A" stroke-width="1.8"/><circle cx="27" cy="23" r="4.8" fill="#C96B4B"/><path d="M12 31.5h30" fill="none" stroke="#C96B4B" stroke-width="1.6"/></svg>
+        </span>
+        <span class="brand-copy"><strong>MEHMON</strong><small>Silk &amp; Sands</small></span>
+      </a>
+      <p data-i18n="footer.signature">MEHMON — Silk &amp; Sands.<br>Discover the beauty of the CIS.</p>
+    </div>
+    <div class="footer-links"><h4 data-i18n="footer.explore">Explore</h4><a href="#destinations" data-i18n="nav.destinations">Destinations</a><a href="#hotels" data-i18n="nav.hotels">Hotels</a><a href="#restaurants" data-i18n="nav.restaurants">Restaurants</a><a href="#experiences" data-i18n="nav.experiences">Experiences</a></div>
+    <div class="footer-links"><h4>MEHMON</h4><a href="#" data-i18n="footer.about">About</a><a href="#" data-i18n="footer.guides">Travel guides</a><a href="#" data-i18n="footer.partner">Partner registration</a><a href="#" data-i18n="footer.help">Help center</a></div>
+    <div class="footer-links"><h4 data-i18n="footer.legal">Legal</h4><a href="#" data-i18n="footer.terms">Terms</a><a href="#" data-i18n="footer.privacy">Privacy</a><a href="#" data-i18n="footer.cookies">Cookies</a></div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a class="active" href="#home" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="bottom.home">Home</span></a>
+    <a href="#destinations" data-nav="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="bottom.explore">Explore</span></a>
+    <a href="#ai" data-nav="ai" class="ai-nav"><svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span data-i18n="bottom.ai">AI Travel</span></a>
+    <a href="#bookings" data-nav="bookings"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span data-i18n="bottom.bookings">Bookings</span></a>
+    <a href="#profile" data-nav="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="bottom.profile">Profile</span></a>
+  </nav>
+
+  <div class="modal-backdrop" id="booking-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <div id="booking-content"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="ai-modal" aria-hidden="true">
+    <div class="modal ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-title">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <div class="chat-header"><span class="ai-avatar">M</span><div><strong id="ai-title">MEHMON AI</strong><small data-i18n="chat.assistant">Travel planning assistant</small></div></div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-message bot" data-i18n="chat.greeting">Hello! Where would you like to explore across the CIS?</div>
+        <div class="prompt-chips">
+          <button type="button" data-i18n="chat.promptUzbekistan">Uzbekistan in 7 days</button>
+          <button type="button" data-i18n="chat.promptMountain">Mountain escape</button>
+          <button type="button" data-i18n="chat.promptRomantic">Romantic weekend</button>
+        </div>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" placeholder="Ask MEHMON AI..." data-i18n-placeholder="chat.placeholder" autocomplete="off">
+        <button type="submit" aria-label="Send">→</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
